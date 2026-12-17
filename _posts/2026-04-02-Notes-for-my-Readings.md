@@ -6,11 +6,12 @@ tags: [book, AI]
 date: 2026-04-02 13:58:39 +0400
 excerpt: A Scratchpad for my reference readings while designing course at Queen's.
 comments: True
+thumbnail: img/rlhf/ch2_attari.png
 ---
 
 I designed and taught [AI Engineering](https://awaisrauf.com/ecs8060/) at Queen's University Belfast in the summer of 2026, a course on building reliable and robust intelligent systems with foundation models. As part of designing the module, I have read two books that, together, serve as a comprehensive reference. This post is a collection of rough notes and reflections from those readings.
 
-I am planning to revamp the course completely in 2027 and will share more details soon. 
+I am planning a complete redesign of the course for 2027 and will share more details soon.
 
 [LLMs were not harmed for this post, only used for spelling and grammatical corrections.]
 
