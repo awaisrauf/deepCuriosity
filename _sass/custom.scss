@@ -5,7 +5,8 @@
 	h1 {
 	  font-family: 'Lato', sans-serif;
 	  font-weight: 100;
-	  color: #CF1010;
+	  color: $main-color;
+	//   color: #CF1010;
   }
   span {
   	font-weight: 700;
@@ -24,9 +25,9 @@
 
   button {
     /* background-color: #cf1010; */
-    color: #CF1010;
+    color: $main-color;
     border-radius: 4px;
-    border-color: #CF1010;
+    border-color: $main-color;
     font-family: 'Lato', sans-serif;
     padding: 8px 16px;
     font-size: 14px;
@@ -35,7 +36,7 @@
     transition: background 0.3s ease;
   }
   button:hover {
-    background-color: #cf1010; 
+    background-color: $main-color; 
 	transform: translateY(-1px);
   	box-shadow: 0 8px 12px rgba(0,0,0,0.3);
   }
@@ -106,10 +107,10 @@ thead {
 th, td {
     border: 1px solid #666;
     padding: .35rem;
+	text-align: center;
     @media (min-width: 940px) {
     	padding: .5rem;
     }
-    text-align: center;
 }
 
 p {
@@ -130,4 +131,89 @@ td:first-child {
 .page__content {
 
   text-align: justify;
+}
+
+/* Front page: simple list of post titles with dates */
+#posts {
+	padding: 0;
+	margin: 8px 0 32px;
+	.post-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 16px;
+		padding: 12px 0;
+		border-bottom: 1px solid #eee;
+		align-items: center;
+		.post-link {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			font-size: 1.15em;
+			font-weight: 400;
+			color: $main-color;
+			text-decoration: none;
+			&:hover {
+				background: none;
+				.post-title {
+					text-decoration: underline;
+				}
+			}
+		}
+		.post-link {
+			min-width: 0;
+		}
+		.post-text {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+		.post-excerpt {
+			color: #000;
+			font-size: 0.7em;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+		.post-thumb {
+			flex-shrink: 0;
+			width: 44px;
+			height: 44px;
+			border-radius: 6px;
+			overflow: hidden;
+			background-color: #f0f0f0;
+			img {
+				display: block;
+				width: 100%;
+				height: 100%;
+				max-width: none;
+				margin: 0;
+				padding: 0;
+				border: 0;
+				box-shadow: none;
+				object-fit: cover;
+			}
+		}
+		time {
+			flex-shrink: 0;
+			color: #888;
+			font-size: 0.9em;
+			font-weight: 300;
+		}
+		@media (max-width: 520px) {
+			gap: 10px;
+			padding: 10px 0;
+			.post-link {
+				gap: 10px;
+				font-size: 1em;
+			}
+			.post-thumb {
+				width: 36px;
+				height: 36px;
+			}
+			time {
+				font-size: 0.8em;
+			}
+		}
+	}
 }

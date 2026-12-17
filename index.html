@@ -5,11 +5,28 @@ layout: page
 <ul id="posts">
 
 	{% for post in site.posts %}
-	  <li class="post">
-	  	<h2><a href="{% if site.baseurl == "/" %}{{ post.url }}{% else %}{{ post.url | prepend: site.baseurl }}{% endif %}">{{ post.title }}</a></h2>
-	  	<time datetime="{{ post.date | date_to_xmlschema }}" class="by-line">{{ post.date | date_to_string }}</time>
-	  	<!-- <p>{{ post.content | strip_html | truncatewords:50 }}</p> -->
-		<p> {{ post.excerpt | truncatewords:30 }}</p>
+	  {% comment %} Thumbnail: front matter `thumbnail`, else the first image in the post {% endcomment %}
+	  {% assign thumb = post.thumbnail %}
+	  {% unless thumb %}
+	    {% assign imgparts = post.content | split: '<img' %}
+	    {% if imgparts.size > 1 %}
+	      {% assign srcparts = imgparts[1] | split: 'src="' %}
+	      {% if srcparts.size > 1 %}{% assign thumb = srcparts[1] | split: '"' | first %}{% endif %}
+	    {% endif %}
+	  {% endunless %}
+	  {% if thumb %}
+	    {% assign c0 = thumb | slice: 0 %}
+	    {% unless c0 == '/' or thumb contains '://' %}{% assign thumb = thumb | prepend: site.baseurl %}{% endunless %}
+	  {% endif %}
+	  <li class="post-row">
+	  	<a class="post-link" href="{% if site.baseurl == "/" %}{{ post.url }}{% else %}{{ post.url | prepend: site.baseurl }}{% endif %}">
+	  		<span class="post-thumb">{% if thumb %}<img src="{{ thumb }}" alt="" loading="lazy" onerror="this.remove()">{% endif %}</span>
+	  		<span class="post-text">
+	  			<span class="post-title">{{ post.title }}</span>
+	  			<span class="post-excerpt">{{ post.excerpt | strip_html | strip_newlines | strip }}</span>
+	  		</span>
+	  	</a>
+	  	<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time>
 	  </li>
     {% endfor %}
 
