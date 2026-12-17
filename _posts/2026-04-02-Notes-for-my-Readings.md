@@ -8,7 +8,9 @@ excerpt: A Scratchpad for my reference readings while designing course at Queen'
 comments: True
 ---
 
-I am designing and teaching [AI Engineering](https://awaisrauf.com/ecs8060/) at Queen's University Belfast in the summer of 2027, a course on building reliable and robust intelligent systems with foundation models. As part of designing the module, I have been reading two books that, together, serve as a comprehensive reference. This post is a collection of rough notes and reflections from those readings.
+I designed and taught [AI Engineering](https://awaisrauf.com/ecs8060/) at Queen's University Belfast in the summer of 2026, a course on building reliable and robust intelligent systems with foundation models. As part of designing the module, I have read two books that, together, serve as a comprehensive reference. This post is a collection of rough notes and reflections from those readings.
+
+I am planning to revamp the course completely in 2027 and will share more details soon. 
 
 [LLMs were not harmed for this post, only used for spelling and grammatical corrections.]
 
